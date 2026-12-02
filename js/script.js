@@ -8,16 +8,6 @@ for (let i = 0; i < 90; i++) {
 }
 const garden = document.querySelector(".garden-section");
 const gardenScene = document.querySelector(".rose-garden");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const motionOption = document.querySelector("#motion-option");
-if (reduceMotion.matches) motionOption.hidden = false;
-document.querySelector("#enable-motion").addEventListener("click", () => {
-  document.documentElement.classList.add("motion-enabled");
-  motionOption.hidden = true;
-  garden.classList.remove("in-view");
-  void garden.offsetWidth;
-  garden.classList.add("in-view");
-});
 const showGarden = () => garden.classList.add("in-view");
 if ("IntersectionObserver" in window) {
   new IntersectionObserver(
@@ -34,11 +24,6 @@ document.querySelector("#replay-garden").addEventListener("click", () => {
   showGarden();
 });
 setInterval(() => {
-  if (
-    reduceMotion.matches &&
-    !document.documentElement.classList.contains("motion-enabled")
-  )
-    return;
   const petal = document.createElement("span");
   petal.className = "petal-fall";
   petal.setAttribute("aria-hidden", "true");

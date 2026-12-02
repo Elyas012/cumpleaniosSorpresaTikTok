@@ -360,15 +360,7 @@ a {
     padding-bottom: 80px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html:not(.motion-enabled) *,
-  html:not(.motion-enabled) *:before,
-  html:not(.motion-enabled) *:after {
-    animation-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-    transition: none !important;
-  }
-}
+
 
 /* Un jard\00ed n de rosas para Elaine */
 .garden-section {
@@ -606,16 +598,7 @@ a {
     left: 79%;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html:not(.motion-enabled) .rose,
-  html:not(.motion-enabled) .rose-head,
-  html:not(.motion-enabled) .firefly {
-    animation: none;
-  }
-  html:not(.motion-enabled) .petal-fall {
-    display: none;
-  }
-}
+
 /* A garden that follows the celebration. */
 .hero {
   isolation: isolate;
@@ -789,13 +772,7 @@ a {
     bottom: 9%;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html:not(.motion-enabled) .hero-flowers i,
-  html:not(.motion-enabled) .surprise-flowers,
-  html:not(.motion-enabled) .garden-section.in-view .rose-head {
-    animation: none;
-  }
-}
+
 /* The birthday garden comes alive as it enters the screen. */
 .rose-garden {
   overflow: visible;
@@ -1065,22 +1042,7 @@ a {
     animation: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html:not(.motion-enabled) .rose,
-  html:not(.motion-enabled) .garden-section.in-view .rose {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-  html:not(.motion-enabled) .flame,
-  html:not(.motion-enabled) .garden-lights i,
-  html:not(.motion-enabled) .birthday-cake {
-    animation: none;
-  }
-  html:not(.motion-enabled) .birthday-cake {
-    transform: translateX(-50%);
-  }
-}
+
 /* Start the cake together with the flowers when the garden is visible. */
 .birthday-cake {
   animation: none;
@@ -1108,11 +1070,7 @@ a {
     animation: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html:not(.motion-enabled) .garden-section.in-view .birthday-cake {
-    animation: none;
-  }
-}
+
 /* Keep flowers visible even before JavaScript starts; animate separate layers. */
 .rose,
 .garden-section.in-view .rose {
@@ -1166,33 +1124,5 @@ a {
     opacity: 1;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html:not(.motion-enabled) .rose,
-  html:not(.motion-enabled) .garden-section.in-view .rose,
-  html:not(.motion-enabled) .garden-section.in-view .rose svg {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-}
 
-.motion-option {
-  margin: 1rem auto 0;
-  max-width: 34rem;
-  color: #ffe2ea;
-  line-height: 1.6;
-  font-size: 0.9rem;
-}
-.motion-option[hidden] {
-  display: none;
-}
-.motion-option button {
-  display: block;
-  margin: 0.6rem auto 0;
-  padding: 0.6rem 1rem;
-  color: #ffe2ea;
-  border: 1px solid #ffc4d1;
-  border-radius: 2rem;
-  background: #ffffff18;
-  cursor: pointer;
-}
+
