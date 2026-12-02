@@ -361,9 +361,9 @@ a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *:before,
-  *:after {
+  html:not(.motion-enabled) *,
+  html:not(.motion-enabled) *:before,
+  html:not(.motion-enabled) *:after {
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
     transition: none !important;
@@ -607,12 +607,12 @@ a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rose,
-  .rose-head,
-  .firefly {
+  html:not(.motion-enabled) .rose,
+  html:not(.motion-enabled) .rose-head,
+  html:not(.motion-enabled) .firefly {
     animation: none;
   }
-  .petal-fall {
+  html:not(.motion-enabled) .petal-fall {
     display: none;
   }
 }
@@ -684,12 +684,10 @@ a {
 }
 @keyframes flower-float {
   from {
-    translate: 0 10px;
-    rotate: -12deg;
+    transform: translateY(10px) rotate(-12deg);
   }
   to {
-    translate: 0 -15px;
-    rotate: 12deg;
+    transform: translateY(-15px) rotate(12deg);
   }
 }
 .garden-section {
@@ -792,9 +790,9 @@ a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-flowers i,
-  .surprise-flowers,
-  .garden-section.in-view .rose-head {
+  html:not(.motion-enabled) .hero-flowers i,
+  html:not(.motion-enabled) .surprise-flowers,
+  html:not(.motion-enabled) .garden-section.in-view .rose-head {
     animation: none;
   }
 }
@@ -1068,18 +1066,18 @@ a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rose,
-  .garden-section.in-view .rose {
+  html:not(.motion-enabled) .rose,
+  html:not(.motion-enabled) .garden-section.in-view .rose {
     opacity: 1;
     transform: none;
     animation: none;
   }
-  .flame,
-  .garden-lights i,
-  .birthday-cake {
+  html:not(.motion-enabled) .flame,
+  html:not(.motion-enabled) .garden-lights i,
+  html:not(.motion-enabled) .birthday-cake {
     animation: none;
   }
-  .birthday-cake {
+  html:not(.motion-enabled) .birthday-cake {
     transform: translateX(-50%);
   }
 }
@@ -1111,7 +1109,7 @@ a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .garden-section.in-view .birthday-cake {
+  html:not(.motion-enabled) .garden-section.in-view .birthday-cake {
     animation: none;
   }
 }
@@ -1169,11 +1167,32 @@ a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rose,
-  .garden-section.in-view .rose,
-  .garden-section.in-view .rose svg {
+  html:not(.motion-enabled) .rose,
+  html:not(.motion-enabled) .garden-section.in-view .rose,
+  html:not(.motion-enabled) .garden-section.in-view .rose svg {
     opacity: 1;
     transform: none;
     animation: none;
   }
+}
+
+.motion-option {
+  margin: 1rem auto 0;
+  max-width: 34rem;
+  color: #ffe2ea;
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+.motion-option[hidden] {
+  display: none;
+}
+.motion-option button {
+  display: block;
+  margin: 0.6rem auto 0;
+  padding: 0.6rem 1rem;
+  color: #ffe2ea;
+  border: 1px solid #ffc4d1;
+  border-radius: 2rem;
+  background: #ffffff18;
+  cursor: pointer;
 }
